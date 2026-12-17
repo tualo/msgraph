@@ -84,6 +84,8 @@ class API
                 $tenantId = $db->singleValue('select val from  msgraph_setup where id = "tenantId"', [], 'val');
                 $tenantId = App::configuration('microsoft-mail', 'tenantId', $tenantId);
 
+                $msgraph_environments_id = App::configuration('microsoft-mail', 'msgraph_environments_id', "");
+
                 $data = $db->direct('select id,val from  msgraph_setup  ', []);
                 foreach ($data as $d) {
                     self::$ENV[$d['id']] = $d['val'];
@@ -100,7 +102,11 @@ class API
                 }
 
                 if (self::$accessType == 'user') {
-                    $data = $db->singleValue('select val from msgraph_environments where id = concat("msgraph_",getSessionUser())', [], 'val');
+                    if ($msgraph_environments_id !== "") {
+                        $data = $db->singleValue('select val from msgraph_environments where id = concat("msgraph_",getSessionUser())', [], 'val');
+                    } else {
+                        $data = $db->singleValue('select val from msgraph_environments where id = {id}', ['id' => $msgraph_environments_id], 'val');
+                    }
                     if ($data === false) {
                         if (!$hideNoSetupError) {
                             throw new \Exception('no setup found in msgraph_environments 2');
