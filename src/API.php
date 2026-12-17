@@ -83,8 +83,13 @@ class API
                 self::$ENV = [];
                 $tenantId = $db->singleValue('select val from  msgraph_setup where id = "tenantId"', [], 'val');
                 $tenantId = App::configuration('microsoft-mail', 'tenantId', $tenantId);
-
+                $clientId = App::configuration('microsoft-mail', 'clientId', $clientId);
+                $clientSecret = App::configuration('microsoft-mail', 'clientSecret', $clientSecret);
                 $msgraph_environments_id = App::configuration('microsoft-mail', 'msgraph_environments_id', "");
+                self::$ENV['clientId'] = $clientId;
+                self::$ENV['clientSecret'] = $clientSecret;
+                self::$ENV['msgraph_environments_id'] = $msgraph_environments_id;
+
 
                 $data = $db->direct('select id,val from  msgraph_setup  ', []);
                 foreach ($data as $d) {
