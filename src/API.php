@@ -103,14 +103,14 @@ class API
                     $data = $db->singleValue('select val from msgraph_environments where id = concat("msgraph_",getSessionUser())', [], 'val');
                     if ($data === false) {
                         if (!$hideNoSetupError) {
-                            throw new \Exception('no setup');
+                            throw new \Exception('no setup found in msgraph_environments 2');
                         }
                     }
                 } else {
                     $data = $db->singleValue('select val from msgraph_app_environments where id = "msgraph_app"', [], 'val');
                     if ($data === false) {
                         if (!$hideNoSetupError) {
-                            throw new \Exception('no setup');
+                            throw new \Exception('no setup found in msgraph_app_environments 1');
                         }
                     }
                 }
