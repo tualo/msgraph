@@ -102,7 +102,7 @@ class API
                 }
 
                 if (self::$accessType == 'user') {
-                    if ($msgraph_environments_id !== "") {
+                    if ($msgraph_environments_id == "") {
                         $data = $db->singleValue('select val from msgraph_environments where id = concat("msgraph_",getSessionUser())', [], 'val');
                     } else {
                         $data = $db->singleValue('select val from msgraph_environments where id = {id}', ['id' => $msgraph_environments_id], 'val');
