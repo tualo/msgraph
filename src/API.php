@@ -90,7 +90,7 @@ class API
                 $msgraph_environments_id = App::configuration('microsoft-mail', 'msgraph_environments_id', "");
                 self::$ENV['clientId'] = $clientId;
                 self::$ENV['tenantId'] = $tenantId;
-                self::$ENV['clientSecret'] = $clientSecret;
+                // self::$ENV['clientSecret'] = $clientSecret;
                 self::$ENV['msgraph_environments_id'] = $msgraph_environments_id;
 
 
